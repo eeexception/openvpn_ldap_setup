@@ -38,4 +38,14 @@ fi
 
 chown -R ldap:ldap "$DATA_DIR" /run/openldap
 
+# The test web server answers with the hostname on TCP port 80 like the test hosts.
+if [ -n "${DEFAULT_GATEWAY:-}" ]; then
+    ip route replace default via "$DEFAULT_GATEWAY"
+fi
+(
+    while true; do
+        printf 'HTTP/1.0 200 OK\r\n\r\n%s\n' "$(hostname)" | nc -l -p 80 >/dev/null
+    done
+) &
+
 exec slapd -f "$CONF" -h "ldap:///" -u ldap -g ldap -d stats
