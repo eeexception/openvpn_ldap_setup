@@ -1,6 +1,7 @@
 version: 1
 
 # Synthetic test directory. Data only, no cn=config or TOTP secrets.
+# The account is disabled when the active attribute is FALSE.
 
 dn: dc=vpn,dc=example
 objectClass: top
@@ -26,100 +27,144 @@ objectClass: top
 objectClass: person
 objectClass: organizationalPerson
 objectClass: inetOrgPerson
+objectClass: vpnAccount
 uid: admin01
 cn: Admin One
 sn: One
 userPassword: {SSHA}lebS/W7vLsLSA0K4OPH16NxwYGgkkJIkVhX7B78fmj0=
+active: TRUE
 
 dn: uid=admin02,ou=users,dc=vpn,dc=example
 objectClass: top
 objectClass: person
 objectClass: organizationalPerson
 objectClass: inetOrgPerson
+objectClass: vpnAccount
 uid: admin02
 cn: Admin Two
 sn: Two
 userPassword: {SSHA}PVfhiSuMwzYYoNNgth08iHW4SGDxhdNfUeUGahevlJU=
+active: TRUE
 
 dn: uid=developer01,ou=users,dc=vpn,dc=example
 objectClass: top
 objectClass: person
 objectClass: organizationalPerson
 objectClass: inetOrgPerson
+objectClass: vpnAccount
 uid: developer01
 cn: Developer One
 sn: One
 userPassword: {SSHA}46/O3ZksnMcsAsmjWo19zgMM6ltg14OMQIbRjeJ6GrA=
+active: TRUE
 
 dn: uid=developer02,ou=users,dc=vpn,dc=example
 objectClass: top
 objectClass: person
 objectClass: organizationalPerson
 objectClass: inetOrgPerson
+objectClass: vpnAccount
 uid: developer02
 cn: Developer Two
 sn: Two
 userPassword: {SSHA}oM7IzkjXjAnlWyj2yJ60ojbZ+DiFiSHRkRNcZvQOxa0=
+active: TRUE
 
 dn: uid=user01,ou=users,dc=vpn,dc=example
 objectClass: top
 objectClass: person
 objectClass: organizationalPerson
 objectClass: inetOrgPerson
+objectClass: vpnAccount
 uid: user01
 cn: User One
 sn: One
 userPassword: {SSHA}kKMn/Ge8JBExpvtBCXWxBT9WwcD+UKCHDh6k7w/2Yy8=
+active: TRUE
 
 dn: uid=user02,ou=users,dc=vpn,dc=example
 objectClass: top
 objectClass: person
 objectClass: organizationalPerson
 objectClass: inetOrgPerson
+objectClass: vpnAccount
 uid: user02
 cn: User Two
 sn: Two
 userPassword: {SSHA}CXODRJe7DYoHdUMMNG/SHvbBW/0Ai/hQnbtX/RJg6xM=
+active: TRUE
 
 dn: uid=multi01,ou=users,dc=vpn,dc=example
 objectClass: top
 objectClass: person
 objectClass: organizationalPerson
 objectClass: inetOrgPerson
+objectClass: vpnAccount
 uid: multi01
 cn: Multi Group User
 sn: User
 userPassword: {SSHA}HpqCA0cMZgtWTdRpENwCdTWKmUOjmj7tomZitijJ/YM=
+active: TRUE
 
 dn: uid=employee01,ou=users,dc=vpn,dc=example
 objectClass: top
 objectClass: person
 objectClass: organizationalPerson
 objectClass: inetOrgPerson
+objectClass: vpnAccount
 uid: employee01
 cn: Unassigned Employee
 sn: Employee
 userPassword: {SSHA}MzaELokhST2cVfj+jSLn3vCBnupodm77jh+j1XVGmE8=
+active: TRUE
+
+dn: uid=developer03,ou=users,dc=vpn,dc=example
+objectClass: top
+objectClass: person
+objectClass: organizationalPerson
+objectClass: inetOrgPerson
+objectClass: vpnAccount
+uid: developer03
+cn: Disabled Developer
+sn: Developer
+userPassword: {SSHA}PQ0AKF0q681s0xqFffp5KK7c0OwXgYJyoeO3AWyqoe4=
+active: FALSE
+
+dn: uid=user03,ou=users,dc=vpn,dc=example
+objectClass: top
+objectClass: person
+objectClass: organizationalPerson
+objectClass: inetOrgPerson
+objectClass: vpnAccount
+uid: user03
+cn: Disabled User
+sn: User
+userPassword: {SSHA}UDJORDlwSnZd9XtdHmY5TMEXeHDb6bDH2orl1AcDjgE=
+active: FALSE
 
 dn: uid=gateway-devnet,ou=hosts,dc=vpn,dc=example
 objectClass: top
 objectClass: person
 objectClass: organizationalPerson
 objectClass: inetOrgPerson
+objectClass: vpnAccount
 uid: gateway-devnet
 cn: Devnet VPN Gateway
 sn: Gateway
 userPassword: {SSHA}elSh0qsecEOieOm3yL8DtiEXTPGmOZJy7CoUFKsSfkY=
+active: TRUE
 
 dn: uid=gateway-usersnet,ou=hosts,dc=vpn,dc=example
 objectClass: top
 objectClass: person
 objectClass: organizationalPerson
 objectClass: inetOrgPerson
+objectClass: vpnAccount
 uid: gateway-usersnet
 cn: Usersnet VPN Gateway
 sn: Gateway
 userPassword: {SSHA}/NApK7uaDItOxOj16nmFIJxU3bi/jn5utnzHOJvau6A=
+active: TRUE
 
 dn: cn=admins,ou=users,dc=vpn,dc=example
 objectClass: top
@@ -135,6 +180,7 @@ cn: developers
 member: uid=developer01,ou=users,dc=vpn,dc=example
 member: uid=developer02,ou=users,dc=vpn,dc=example
 member: uid=multi01,ou=users,dc=vpn,dc=example
+member: uid=developer03,ou=users,dc=vpn,dc=example
 
 dn: cn=users,ou=users,dc=vpn,dc=example
 objectClass: top
@@ -143,6 +189,7 @@ cn: users
 member: uid=user01,ou=users,dc=vpn,dc=example
 member: uid=user02,ou=users,dc=vpn,dc=example
 member: uid=multi01,ou=users,dc=vpn,dc=example
+member: uid=user03,ou=users,dc=vpn,dc=example
 
 dn: cn=devnet,ou=hosts,dc=vpn,dc=example
 objectClass: top
