@@ -4,7 +4,7 @@
 #   devnet    10.20.0.0/24   private network of DC devnet
 #   usersnet  10.30.0.0/24   private network of DC usersnet
 #
-#   mainnet-host-01   10.10.0.11  10.100.0.11   OpenVPN server host
+#   mainnet-host-01   10.10.0.11  10.100.0.11   host for the OpenVPN server
 #   mainnet-host-02   10.10.0.12                test host
 #   openldap          10.10.0.5                 OpenLDAP server
 #   devnet-host-01    10.20.0.11  10.100.0.21   VPN gateway of DC devnet
@@ -14,6 +14,7 @@
 #   client-01                     10.100.0.101  external host of the VPN user
 #   client-02                     10.100.0.102  external host of the VPN user
 #
+# OpenVPN is not installed on any host.
 # The test hosts answer on TCP port 80 with their hostname and use the host 01
 # of their DC as the default gateway.
 
@@ -41,8 +42,9 @@ x-test-host: &test-host
 services:
   mainnet-host-01:
     <<: *router
-    build: ./openvpn-server
+    image: alpine:3.22
     hostname: mainnet-host-01
+    command: ["sleep", "infinity"]
     volumes:
       - openvpn-data:/etc/openvpn
     networks:
