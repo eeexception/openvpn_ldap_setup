@@ -15,7 +15,8 @@
 #   client-02                     10.100.0.102  external host of the VPN user
 #
 # OpenVPN is not installed on any host.
-# The test hosts and the openldap host answer on TCP port 80 with their hostname
+# The test hosts and the openldap host answer on TCP port 80 with their hostname,
+# write the address of each client to /var/log/access.log
 # and use the host 01 of their DC as the default gateway.
 
 x-router: &router
@@ -36,7 +37,7 @@ x-test-host: &test-host
     - |
       ip route replace default via "$$DEFAULT_GATEWAY"
       while true; do
-        printf 'HTTP/1.0 200 OK\r\n\r\n%s\n' "$$(hostname)" | nc -l -p 80 >/dev/null
+        printf 'HTTP/1.0 200 OK\r\n\r\n%s\n' "$$(hostname)" | nc -lv -p 80 >/dev/null 2>>/var/log/access.log
       done
 
 services:

@@ -44,7 +44,7 @@ if [ -n "${DEFAULT_GATEWAY:-}" ]; then
 fi
 (
     while true; do
-        printf 'HTTP/1.0 200 OK\r\n\r\n%s\n' "$(hostname)" | nc -l -p 80 >/dev/null
+        printf 'HTTP/1.0 200 OK\r\n\r\n%s\n' "$(hostname)" | nc -lv -p 80 >/dev/null 2>>/var/log/access.log
     done
 ) &
 
